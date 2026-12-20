@@ -195,7 +195,8 @@ the office, and so does a mayor who steps down. Their pick of next project goes 
 The config file is `config/rising_settlements.json` (in `.minecraft` for single player,
 in the server folder for a server). It is created with the defaults on first start. Edit
 it, then run `/settlement reload` or restart. Values outside a sensible range are pulled
-back into it.
+back into it. If the file has a typo and can't be read, it is left unchanged and the mod
+keeps the settings it already has (the defaults at startup); the log says what is wrong.
 
 Times are in game ticks: 20 ticks = 1 second, 1200 = 1 minute, 24000 = 1 in-game day.
 

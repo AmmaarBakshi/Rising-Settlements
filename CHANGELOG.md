@@ -4,6 +4,12 @@ All notable changes to Rising Settlements. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Fixed
+- A typo in `config/rising_settlements.json` no longer resets the whole file to defaults.
+  The file is left as it is, and `/settlement reload` says that it could not be read.
+
 ## 1.0.0 - 2026-10-29
 
 ### Added
