@@ -90,7 +90,7 @@ public final class Donations {
 		player.sendSystemMessage(Lang.tr("donate.thanks", settlement.name(), resources, growth.resources()));
 
 		int reputation = resources / config.resourcesPerReputation;
-		if (reputation > 0) {
+		if (config.mayorEnabled && reputation > 0) {
 			Reputation.change(level, settlement, player, reputation);
 		}
 	}

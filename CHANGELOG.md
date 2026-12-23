@@ -9,6 +9,9 @@ All notable changes to Rising Settlements. The format follows
 ### Fixed
 - A typo in `config/rising_settlements.json` no longer resets the whole file to defaults.
   The file is left as it is, and `/settlement reload` says that it could not be read.
+- Killing a raider between two nearby villages now earns reputation in the right one: the
+  village the raider is in, or else the closest.
+- Donations no longer earn reputation while `mayorEnabled` is off.
 
 ## 1.0.0 - 2026-10-29
 
