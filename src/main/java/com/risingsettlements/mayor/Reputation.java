@@ -16,7 +16,6 @@ import net.minecraft.world.entity.animal.golem.IronGolem;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.npc.villager.Villager;
 import net.minecraft.world.entity.raid.Raider;
-import org.jspecify.annotations.Nullable;
 
 /**
  * How players earn and lose a village's trust.
@@ -58,38 +57,29 @@ public final class Reputation {
 		if (!config.mayorEnabled || !(killer instanceof ServerPlayer player)) {
 			return;
 		}
+		SettlementManager settlements = SettlementManager.get(level);
 		BlockPos pos = killed.blockPosition();
 		if (killed instanceof Raider) {
-			Settlement settlement = near(level, pos, RAID_MARGIN);
+			Settlement settlement = settlements.findContainingOrNear(pos, RAID_MARGIN);
 			if (settlement != null && config.reputationPerRaiderKill > 0) {
 				change(level, settlement, player, config.reputationPerRaiderKill);
 			}
 		} else if (killed instanceof Enemy) {
-			Settlement settlement = near(level, pos, 0);
+			Settlement settlement = settlements.findContaining(pos);
 			if (settlement != null && config.reputationPerMonsterKill > 0) {
 				change(level, settlement, player, config.reputationPerMonsterKill);
 			}
 		} else if (killed instanceof Villager) {
-			Settlement settlement = near(level, pos, 0);
+			Settlement settlement = settlements.findContaining(pos);
 			if (settlement != null && config.villagerKillPenalty > 0) {
 				change(level, settlement, player, -config.villagerKillPenalty);
 			}
 		} else if (killed instanceof IronGolem golem && !golem.isPlayerCreated()) {
-			Settlement settlement = near(level, pos, 0);
+			Settlement settlement = settlements.findContaining(pos);
 			if (settlement != null && config.golemKillPenalty > 0) {
 				change(level, settlement, player, -config.golemKillPenalty);
 			}
 		}
-	}
-
-	/** The village whose border (grown by {@code margin}) contains the position. */
-	private static @Nullable Settlement near(ServerLevel level, BlockPos pos, int margin) {
-		for (Settlement settlement : SettlementManager.get(level).all()) {
-			if (settlement.bounds().inflatedBy(margin).isInside(pos)) {
-				return settlement;
-			}
-		}
-		return null;
 	}
 
 	/**

@@ -123,15 +123,23 @@ public final class RSConfig {
 		return instance;
 	}
 
-	/** Loads the config file (creating it with defaults if needed) and writes it back. */
-	public static void load() {
+	/**
+	 * Loads the config file (creating it with defaults if needed) and writes it back.
+	 *
+	 * <p>If the file can't be read, for example because of a typo, it is left untouched so the
+	 * player can fix it, and the settings already in use (the defaults at startup) stay active.
+	 *
+	 * @return false if the file exists but could not be read
+	 */
+	public static boolean load() {
 		Path file = FabricLoader.getInstance().getConfigDir().resolve(FILE_NAME);
 		RSConfig loaded = null;
 		if (Files.exists(file)) {
 			try (Reader reader = Files.newBufferedReader(file)) {
 				loaded = GSON.fromJson(reader, RSConfig.class);
 			} catch (IOException | JsonParseException e) {
-				RisingSettlements.LOGGER.error("Could not read {}, using defaults: {}", file, e.getMessage());
+				RisingSettlements.LOGGER.error("Could not read {}, so it was ignored and left unchanged: {}", file, e.getMessage());
+				return false;
 			}
 		}
 		instance = loaded != null ? loaded : new RSConfig();
@@ -145,6 +153,7 @@ public final class RSConfig {
 		} catch (IOException e) {
 			RisingSettlements.LOGGER.error("Could not write {}: {}", file, e.getMessage());
 		}
+		return true;
 	}
 
 	/** Clamps values to sensible ranges so a typo can't freeze the server. */

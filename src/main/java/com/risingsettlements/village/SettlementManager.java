@@ -85,6 +85,26 @@ public final class SettlementManager extends SavedData {
 		return null;
 	}
 
+	/**
+	 * The settlement whose border contains this position or, if there is none, the one with
+	 * the closest bell among those whose border is at most {@code margin} blocks away.
+	 */
+	public @Nullable Settlement findContainingOrNear(BlockPos pos, int margin) {
+		Settlement best = findContaining(pos);
+		if (best != null) {
+			return best;
+		}
+		double bestDist = Double.MAX_VALUE;
+		for (Settlement settlement : settlements.values()) {
+			double dist = settlement.bell().distSqr(pos);
+			if (dist < bestDist && settlement.bounds().inflatedBy(margin).isInside(pos)) {
+				best = settlement;
+				bestDist = dist;
+			}
+		}
+		return best;
+	}
+
 	/** The settlement with the closest bell, within {@code maxDistance} blocks. */
 	public @Nullable Settlement findNearest(BlockPos pos, int maxDistance) {
 		Settlement best = null;

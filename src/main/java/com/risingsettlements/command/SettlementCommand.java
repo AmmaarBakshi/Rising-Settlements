@@ -268,7 +268,10 @@ public final class SettlementCommand {
 	}
 
 	private static int reload(CommandContext<CommandSourceStack> context) {
-		RSConfig.load();
+		if (!RSConfig.load()) {
+			context.getSource().sendFailure(Lang.tr("command.reload.failed"));
+			return 0;
+		}
 		context.getSource().sendSuccess(() -> Lang.tr("command.reload.result"), true);
 		return 1;
 	}
